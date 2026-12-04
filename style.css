@@ -1,0 +1,75 @@
+:root { --paper:#fdfcf8; --pink:#e83e8c; --gray:#777; --line:#ccc; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family:"Georgia",serif; background:#e9e4d8; min-height:100vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:16px; user-select:none; overflow:hidden; touch-action:manipulation;
+}
+
+.calendar { width:360px; max-width:94vw; height:520px; max-height:82vh; position:relative; perspective:1200px; z-index:10; }
+.calendar-clip { position:absolute; inset:0; }
+.stack { position:absolute; left:0; right:0; bottom:-10px; height:24px; background:repeating-linear-gradient(to bottom,#e3ded2 0px,#e3ded2 2px,#cfc9bc 2px,#cfc9bc 4px); border-radius:0 0 6px 6px; z-index:1; box-shadow:0 8px 16px rgba(0,0,0,.18); }
+
+.sheet {
+  position:absolute; inset:0; background:var(--paper); border-radius:6px 6px 2px 2px;
+  padding:16px 16px 20px; box-shadow:0 6px 18px rgba(0,0,0,.18); z-index:3;
+  transform-origin:top center; cursor:pointer; border-top:2px dashed #dcd7c9;
+  display:flex; flex-direction:column;
+}
+
+.sheet-under {
+  z-index:2; pointer-events:none;
+  filter:brightness(0.94);
+  transform:scale(0.988) translateY(2px);
+  transition:transform .65s cubic-bezier(.25,.8,.25,1), filter .65s ease;
+}
+.calendar.is-tearing .sheet-under { filter:brightness(1); transform:scale(1) translateY(0); }
+
+.sheet.tearing {
+  transition:transform .65s cubic-bezier(.45, 0, .85, .5);
+  transform:translateY(100vh);
+  pointer-events:none;
+  z-index:20;
+}
+
+.sheet-inner { display:flex; flex-direction:column; height:100%; }
+.year { text-align:center; color:var(--gray); font-size:13px; letter-spacing:2px; margin-bottom:8px; }
+
+.omen { border:1px solid var(--line); border-radius:4px; padding:7px 9px; margin-bottom:10px; background:rgba(255,255,255,.45); }
+.omen b { display:block; margin-bottom:4px; color:#333; font-size:11.5px; letter-spacing:.5px; }
+.omen textarea {
+  width:100%; height:92px; border:none; background:transparent; resize:none; outline:none;
+  font-family:"Georgia",serif; font-size:12px; line-height:1.35; font-style:italic; color:#444;
+  overflow-y:auto;
+}
+.omen textarea::-webkit-scrollbar { width:4px; }
+.omen textarea::-webkit-scrollbar-thumb { background:#ccc; border-radius:2px; }
+
+.astro { margin-bottom:8px; }
+.astro table { width:100%; border-collapse:collapse; font-size:11.5px; text-align:center; }
+.astro caption { font-size:11px; font-weight:bold; background:#f1eee5; border:1px solid var(--line); border-bottom:none; padding:3px; letter-spacing:1px; }
+.astro th { border:1px solid var(--line); padding:3px; font-weight:normal; color:#666; font-size:10.5px; background:#faf8f2; }
+.astro td { border:1px solid var(--line); padding:4px 6px; font-weight:bold; color:#333; }
+
+.holiday {
+  text-align:center; font-size:11.5px; color:#b81d1d; min-height:28px;
+  display:flex; align-items:center; justify-content:center;
+  margin:4px 0; font-weight:bold; line-height:1.25; padding:0 4px;
+}
+
+.bottom-date { margin-top:auto; }
+.date-block { display:flex; align-items:flex-start; justify-content:space-between; border-top:2px solid var(--pink); padding-top:12px; }
+.month { color:var(--pink); font-size:18px; font-weight:bold; writing-mode:vertical-rl; transform:rotate(180deg); text-transform:uppercase; }
+.day { font-size:116px; line-height:.82; font-weight:bold; color:var(--pink); font-family:"Arial Black",Impact,sans-serif; margin:0 auto; }
+.weekday { text-align:center; color:var(--pink); font-size:24px; font-weight:bold; letter-spacing:3px; text-transform:uppercase; margin-top:6px; }
+.weekend .day, .weekend .weekday, .weekend .month { color:#d62828; }
+
+.tools { margin-top:24px; display:flex; gap:8px; opacity:.8; z-index:5; }
+.tools:hover { opacity:1; }
+.tools button { background:#dcd6c8; border:1px solid #bfb8a8; color:#444; padding:6px 12px; border-radius:4px; font-size:12px; cursor:pointer; }
+
+@media (max-height: 620px) {
+  .day { font-size:92px; }
+  .omen textarea { height:72px; }
+}
+

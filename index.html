@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Отрывной народный календарь с приметами, восходом и закатом солнца">
+  <meta name="theme-color" content="#e9e4d8">
+  <title>Отрывной народный календарь</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="calendar">
+  <div class="stack"></div>
+  <div class="calendar-clip">
+    <div class="sheet sheet-under" id="sheetUnder"></div>
+    <div class="sheet" id="sheetTop" title="Нажмите на листок, чтобы оторвать"></div>
+  </div>
+</div>
+
+<div class="tools">
+  <button id="prevBtn">← Назад</button>
+  <button id="todayBtn">Сегодня</button>
+  <button id="nextBtn">Вперёд →</button>
+  <button id="geoBtn" title="Определить восход и закат по моей геопозиции">📍 Моё место</button>
+</div>
+
+<script src="omens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
